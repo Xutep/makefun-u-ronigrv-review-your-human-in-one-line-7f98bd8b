@@ -27,6 +27,10 @@ def main() -> None:
         raise SystemExit("entry line must be a single line")
     if not text.strip():
         raise SystemExit("entry line must not be only whitespace")
+    # The star rating is the punchline: a review with no rating loses its
+    # joke, so refuse to write one that dropped the stars.
+    if "\u2605" not in text and "\u2606" not in text:
+        raise SystemExit("entry line must carry a star rating")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(text)
